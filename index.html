@@ -19,6 +19,11 @@
     a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     h2 { margin: 4rem 0 .5rem; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.04em; }
     .gallery-intro { margin: 0 0 1.5rem; }
+    .update { margin-top: 2.5rem; max-width: 46rem; padding: 1.5rem; border: 1px solid #9479ee; border-radius: 1.5rem; background: #211442; }
+    .update h2 { margin: 0 0 .5rem; font-size: 1.8rem; letter-spacing: -.025em; }
+    .update p { margin: .5rem 0; max-width: none; }
+    .update ul { padding-left: 1.3rem; color: #e1dcff; line-height: 1.65; }
+    .update li + li { margin-top: .5rem; }
     .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
     figure { margin: 0; }
     figure img { display: block; width: 100%; height: auto; border-radius: 1.7rem; box-shadow: 0 1.2rem 3rem #0008; }
@@ -34,14 +39,25 @@
     <p>Build bright, seamless tile patterns by tapping, painting, recoloring, and experimenting. Tylo works offline and keeps your editable projects on your device.</p>
     <nav aria-label="Help and legal"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
   </section>
+  <section class="update" aria-labelledby="update-title">
+    <h2 id="update-title">A bigger playground is on the way.</h2>
+    <p>We’re preparing Tylo 1.2 for iPhone and iPad. This update is not yet available on the App Store.</p>
+    <ul>
+      <li>Draw, then switch to Move to explore all 100 tiles.</li>
+      <li>Use floating controls that fit portrait, landscape, and different text sizes.</li>
+      <li>Pick up where you left off with an on-device draft, and name your favorite patterns to keep separate copies.</li>
+      <li>Save the whole drawing to Photos or share an SVG with a grown-up’s help.</li>
+    </ul>
+    <p>No accounts. No ads. No tracking. Just room to make something your own.</p>
+  </section>
   <section aria-labelledby="gallery-title">
     <h2 id="gallery-title">Make something wild.</h2>
-    <p class="gallery-intro">Create connected patterns, remix the colors, and save your favorites.</p>
+    <p class="gallery-intro">Fresh screenshots from the upcoming Tylo 1.2 update (build 3): draw flowing patterns, pick your colors, and try something new.</p>
     <div class="gallery">
-      <figure><img src="screenshots/01-create.png" alt="A bright red connected pattern on green with Tylo's floating toolbar" loading="lazy"><figcaption>Draw and remix</figcaption></figure>
-      <figure><img src="screenshots/02-colors.png" alt="Tylo's floating pattern and background color controls" loading="lazy"><figcaption>Pick bold colors</figcaption></figure>
-      <figure><img src="screenshots/03-make.png" alt="Tylo's Make a Pattern panel using the seed Rainbow-996" loading="lazy"><figcaption>Make it again</figcaption></figure>
-      <figure><img src="screenshots/04-tools.png" alt="Tylo's Create menu with Make, Start Over, Save, and Privacy tools" loading="lazy"><figcaption>Simple creative tools</figcaption></figure>
+      <figure><img src="screenshots/01-create.png" alt="Blue flowing tile patterns on a golden background with Tylo's floating Draw toolbar" loading="lazy"><figcaption>Draw and remix</figcaption></figure>
+      <figure><img src="screenshots/02-colors.png" alt="Tylo's floating Colors panel with blue pattern and golden background hue controls" loading="lazy"><figcaption>Pick bold colors</figcaption></figure>
+      <figure><img src="screenshots/03-make.png" alt="Tylo's Make a Pattern panel using Rainbow-791, with Make It and Surprise Me buttons" loading="lazy"><figcaption>Make it again</figcaption></figure>
+      <figure><img src="screenshots/04-tools.png" alt="Tylo's floating Pick a Tile panel with blue and gold geometric tile choices and a rotate control" loading="lazy"><figcaption>Pick your next tile</figcaption></figure>
     </div>
   </section>
 </main></body>
