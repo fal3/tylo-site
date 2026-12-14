@@ -4,62 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17102f">
-  <title>Tylo — Make colorful patterns</title>
+  <title>Tylo 1.2 preview — Make colorful patterns on iPhone and iPad</title>
+  <meta name="description" content="Preview Tylo 1.2 for iPhone and iPad. See how connected paths, stamps and two colors can turn a drawing into a repeating tile.">
+  <link rel="canonical" href="https://fal3.github.io/tylo-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fal3.github.io/tylo-site/">
+  <meta property="og:title" content="Tylo 1.2 preview">
+  <meta property="og:description" content="Draw connected paths, try different colors and make a seamless repeating tile on iPhone and iPad.">
+  <meta property="og:image" content="https://fal3.github.io/tylo-site/screenshots/01-create.png">
+  <meta property="og:image:alt" content="Blue paths winding across a gold Tylo drawing">
   <style>
     :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; color: #fff; background: radial-gradient(circle at 20% 0%, #734cff 0, transparent 34rem), linear-gradient(145deg, #130c2b, #241058); }
-    main { width: min(76rem, calc(100% - 3rem)); margin: 0 auto; padding: 4rem 0; }
-    .intro { max-width: 38rem; }
-    .mark { width: 5rem; height: 5rem; border-radius: 1.4rem; background: #36e4ca; box-shadow: 0 1.2rem 3rem #0008; display: grid; place-items: center; font-size: 2.5rem; }
-    h1 { margin: 1.5rem 0 .5rem; font-size: clamp(3rem, 12vw, 6rem); letter-spacing: -.06em; }
-    p { max-width: 32rem; color: #e1dcff; font-size: 1.15rem; line-height: 1.6; }
-    nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-    a { color: #fff; padding: .8rem 1rem; border-radius: 999px; background: #6848df; text-decoration: none; font-weight: 700; }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    h2 { margin: 4rem 0 .5rem; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.04em; }
-    .gallery-intro { margin: 0 0 1.5rem; }
-    .update { margin-top: 2.5rem; max-width: 46rem; padding: 1.5rem; border: 1px solid #9479ee; border-radius: 1.5rem; background: #211442; }
-    .update h2 { margin: 0 0 .5rem; font-size: 1.8rem; letter-spacing: -.025em; }
-    .update p { margin: .5rem 0; max-width: none; }
-    .update ul { padding-left: 1.3rem; color: #e1dcff; line-height: 1.65; }
-    .update li + li { margin-top: .5rem; }
-    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    body { margin: 0; color: #fff; background: radial-gradient(ellipse at 75% 15%, #492596 0, transparent 40rem), #17102f; }
+    main { width: min(66rem, calc(100% - 2.5rem)); margin: auto; padding-bottom: 4rem; }
+    a { color: #a5fff2; text-underline-offset: .23em; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+    nav, .brand { display: flex; align-items: center; gap: 1.5rem; }
+    nav { padding: 1.25rem 0; font-weight: 650; flex-wrap: wrap; }
+    nav a { padding: .5rem 0; color: #fff; }
+    .brand { margin-right: auto; gap: .6rem; font-size: 1.3rem; }
+    .mark { display: grid; place-items: center; font-size: 1.55rem; border-radius: .65rem;
+      width: 2.3rem; height: 2.3rem; color: #17102f; background: #53e7cd; }
+    .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; padding: 2rem 0 4rem; }
+    p { color: #e6defd; font-size: 1.12rem; line-height: 1.6; max-width: 36rem; }
+    .version { color: #80f6e2; font-size: 1rem; font-weight: 700; }
+    h1, h2 { line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3rem, 7.6vw, 5.6rem); }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); }
+    .action { display: inline-block; background: #85f8e5; color: #17102f; border-radius: 2rem;
+      font-weight: 700; text-decoration: none; padding: .85rem 1.35rem; margin: .5rem 0; }
+    .action:hover { background: #fff; }
+    .availability { margin: .75rem 0 0; max-width: 28rem; font-size: .98rem; }
     figure { margin: 0; }
-    figure img { display: block; width: 100%; height: auto; border-radius: 1.7rem; box-shadow: 0 1.2rem 3rem #0008; }
-    figcaption { padding: .8rem .25rem 0; color: #e1dcff; font-weight: 700; }
-    @media (max-width: 52rem) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 28rem) { main { width: min(100% - 2rem, 76rem); padding-top: 2rem; } .gallery { gap: .65rem; } figure img { border-radius: 1rem; } }
+    figure a { display: block; border-radius: 1.35rem; }
+    img { display: block; width: 100%; height: auto; border-radius: inherit; box-shadow: 0 1.25rem 3.25rem #08041f77; }
+    .drawing { width: min(100%, 16.25rem); justify-self: center; }
+    .drawing a { border-radius: 1.75rem; }
+    .steps { border-top: 1px solid #655784; padding: 3rem 0 2.5rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 5vw, 4.5rem); margin-top: 2.15rem; }
+    figcaption { padding: 1.5rem .05rem 0; line-height: 1.55; color: #e6defd; }
+    figcaption strong { display: block; color: #fff; font-size: 1.2rem; margin-bottom: .35rem; }
+    footer { border-top: 1px solid #655784; padding-top: 1rem; }
+    @media (max-width: 44rem) {
+      .intro { grid-template-columns: 1fr; gap: 2.2rem; padding: 1rem 0 3rem; }
+      nav { gap: 1rem; }
+      .drawing { max-width: 14rem; }
+      .gallery { grid-template-columns: 1fr; gap: 1.8rem; }
+      .gallery figure { display: grid; grid-template-columns: 42% 1fr; gap: 1.1rem; align-items: center; }
+      .gallery a { border-radius: .9rem; }
+      figcaption { padding: 0; }
+    }
+    @media (max-width: 22rem) {
+      .gallery figure { grid-template-columns: 1fr; }
+      .gallery a { max-width: 12rem; justify-self: center; }
+    }
   </style>
 </head>
-<body><main>
-  <section class="intro">
-    <div class="mark" aria-hidden="true">✦</div>
-    <h1>Tylo</h1>
-    <p>Build bright, seamless tile patterns by tapping, painting, recoloring, and experimenting. Tylo works offline and keeps your editable projects on your device.</p>
-    <nav aria-label="Help and legal"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
-  </section>
-  <section class="update" aria-labelledby="update-title">
-    <h2 id="update-title">A bigger playground is on the way.</h2>
-    <p>We’re preparing Tylo 1.2 for iPhone and iPad. This update is not yet available on the App Store.</p>
-    <ul>
-      <li>Draw connected paths that bend and join as you drag. Stamp exact shapes, erase, or choose Move to explore all 100 tiles.</li>
-      <li>Hold any toolbar button for a friendly tip, or open the How to Play guide.</li>
-      <li>Use floating controls that fit portrait, landscape, and different text sizes.</li>
-      <li>Pick up where you left off with an on-device draft, and name your favorite patterns to keep separate copies.</li>
-      <li>Save the whole drawing to Photos, share an exact SVG, or mirror it into a seamless repeating tile with a grown-up’s help.</li>
-    </ul>
-    <p>No accounts. No ads. No tracking. Just room to make something your own.</p>
-  </section>
-  <section aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Make something wild.</h2>
-    <p class="gallery-intro">Fresh screenshots from the upcoming Tylo 1.2 update (build 5): draw connected paths, pick your colors, and try something new.</p>
+<body>
+<main>
+  <nav aria-label="Tylo">
+    <span class="brand"><span class="mark" aria-hidden="true">✦</span>Tylo</span>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+  </nav>
+  <header class="intro">
+    <div>
+      <p class="version">Tylo 1.2 preview · iPhone and iPad</p>
+      <h1>Draw a path. Make a pattern.</h1>
+      <p>Drag a finger across the tiles. Tylo connects the bends and joins as you go. Change two colors and the whole pattern takes on a different look.</p>
+      <a class="action" href="#tools">Explore the tools</a>
+      <p class="availability">Tylo 1.2 is not yet available on the App Store.</p>
+    </div>
+    <figure class="drawing">
+      <a href="screenshots/01-create.png"><img src="screenshots/01-create.png" alt="Open the full Tylo drawing of blue paths on a golden background with the floating Draw toolbar" width="1320" height="2868" fetchpriority="high"></a>
+    </figure>
+  </header>
+  <section class="steps" id="tools" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Three ways to make a pattern</h2>
+    <p>Open any screenshot to see it at full size. These examples come from Tylo 1.2 build 5.</p>
     <div class="gallery">
-      <figure><img src="screenshots/01-create.png" alt="Blue flowing tile patterns on a golden background with Tylo's floating Draw toolbar" loading="lazy"><figcaption>Draw and remix</figcaption></figure>
-      <figure><img src="screenshots/02-colors.png" alt="Tylo's floating Colors panel with blue pattern and golden background hue controls" loading="lazy"><figcaption>Pick bold colors</figcaption></figure>
-      <figure><img src="screenshots/03-make.png" alt="Tylo's Make a Pattern panel using Rainbow-791, with Make It and Surprise Me buttons" loading="lazy"><figcaption>Make it again</figcaption></figure>
-      <figure><img src="screenshots/04-tools.png" alt="Tylo's floating Choose a Stamp panel with seven blue and gold geometric shapes, a brush preview, and a rotate control" loading="lazy"><figcaption>Choose your stamp</figcaption></figure>
+      <figure>
+        <a href="screenshots/02-colors.png"><img src="screenshots/02-colors.png" alt="Open the Colors panel with separate blue pattern and golden background controls" width="1320" height="2868" loading="lazy"></a>
+        <figcaption><strong>Pick two colors</strong>Try blue paths on a gold background. Then change just the background to see how it affects the drawing.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/03-make.png"><img src="screenshots/03-make.png" alt="Open Make a Pattern with Rainbow-791, Make It and Surprise Me" width="1320" height="2868" loading="lazy"></a>
+        <figcaption><strong>Try a magic word</strong>Enter a word or number in Make. Use it again to bring back the same pattern, or choose Surprise Me.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/04-tools.png"><img src="screenshots/04-tools.png" alt="Open Choose a Stamp with seven geometric shapes, a brush preview and a rotate control" width="1320" height="2868" loading="lazy"></a>
+        <figcaption><strong>Rotate a stamp</strong>Pick a shape, turn it in the preview and drag it across several tiles. Undo removes the whole stroke.</figcaption>
+      </figure>
     </div>
   </section>
-</main></body>
+  <footer>
+    <h2>Keep a favorite</h2>
+    <p>Tylo works offline. In the preview, a draft keeps your place and named patterns stay on your device. A grown-up can help save a picture or share a repeating tile.</p>
+    <p><a href="support/">Read the guide to drawing, saving and sharing</a></p>
+  </footer>
+</main>
+</body>
 </html>
